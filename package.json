@@ -1,23 +1,30 @@
 {
-  "name": "nuxt-app",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "build": "nuxt build",
-    "dev": "cross-env nuxt dev",
-    "generate": "nuxt generate",
-    "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
-  },
-  "dependencies": {
-    "nuxt": "^3.11.1",
-    "nuxt-swiper": "^2.0.2",
-    "sass": "^1.72.0",
-    "swiper": "^12.2.0",
-    "vue": "^3.4.21",
-    "vue-router": "^4.3.0"
-  },
-  "devDependencies": {
-    "cross-env": "^10.1.0"
-  }
+    "name": "nuxt-app",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "nuxt build",
+        "dev": "cross-env CI=true nuxt dev",
+        "generate": "nuxt generate",
+        "preview": "nuxt preview",
+        "postinstall": "nuxt prepare"
+    },
+    "dependencies": {
+        "nuxt": "^4.7.1",
+        "sass": "^1.72.0",
+        "swiper": "^12.2.0",
+        "vue": "^3.4.21",
+        "vue-router": "^4.3.0"
+    },
+    "devDependencies": {
+        "cross-env": "^10.1.0"
+    },
+    "overrides": {
+        "@mapbox/node-pre-gyp": {
+            "tar": "8.1.12"
+        },
+        "archiver": {
+            "readdir-glob": "4.0.0"
+        }
+    }
 }

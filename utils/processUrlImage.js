@@ -1,7 +1,11 @@
+export default (img) => {
+    if (!img) return '';
 
-export default (img)=>{
-    if (process.env.NODE_ENV === 'production'){
-        return img 
-    }
-    return img
-}
+    if (img.startsWith('/')) return img;
+
+    if (/^https?:\/\//i.test(img)) return img;
+
+    if (img.startsWith('images/')) return `/${img}`;
+
+    return `/images/${img}`;
+};

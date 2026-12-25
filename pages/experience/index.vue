@@ -1,11 +1,9 @@
 <template>
-    <UtilsTitlepage name="Experience"/>  
-    
-    <Experience :data="data"/>
+    <UtilsTitlepage name="Experience" />
 
+    <Experience :data="data" />
 </template>
 
 <script setup>
-    const {data, padding, error} = await useFetch('/api/experience')
-    
+    const { data, status, error } = await useFetch('/api/experience');
 </script>

@@ -1,16 +1,14 @@
 <template>
     <div class="container-content">
-        <Titlepage name="Skills"/>
-        <Abilities :data="data"/>
+        <UtilsTitlepage name="Skills" />
+        <Abilities :data="data" />
     </div>
-    
 </template>
 <script setup>
-    const {data, padding, error} = await useFetch('/api/ability')
-
+    const { data, padding, error } = await useFetch('/api/skills');
 </script>
 <style scoped>
-    .container-content{
-        padding:30px;
+    .container-content {
+        padding: 30px;
     }
 </style>

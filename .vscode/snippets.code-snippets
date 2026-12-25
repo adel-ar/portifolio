@@ -1,0 +1,58 @@
+{
+  "Clinical Field": {
+    "prefix": "cl",
+    "body": [
+      "{",
+      "  path: \"$1\",",
+      "  label: \"$2\",",
+      "  valueType: \"$3\",",
+      "  canonicalUnit: \"$4\",",
+      "  temporal: ${5:true},",
+      "  category: \"${6:biomarker}\",",
+      "  biochemicalType: \"$7\",",
+      "  synonyms: [$8],",
+      "  domains: [$9]",
+      "}",
+    ],
+    "description": "Clinical field definition",
+  },
+
+  "Clinical Fields Array": {
+    "prefix": "clc",
+    "body": [
+      "const data_${1:name}: ClinicalFieldsDefinition[] = [",
+      "  {",
+      "    path: \"$2\",",
+      "    label: \"$3\",",
+      "    valueType: \"$4\",",
+      "    canonicalUnit: \"$5\",",
+      "    temporal: ${6:true},",
+      "    category: \"${7:biomarker}\",",
+      "    biochemicalType: \"$8\",",
+      "    synonyms: [$9],",
+      "    domains: [$10]",
+      "  }",
+      "];",
+    ],
+    "description": "Clinical fields array",
+  },
+
+  "Clinical Lab Description": {
+    "prefix": "cldes",
+    "body": [
+      "{",
+      "  path: \"$1\",",
+      "  label: \"$2\",",
+      "  description: \"$3\",",
+      "  valueType: \"$4\",",
+      "  canonicalUnit: \"$5\",",
+      "  temporal: ${6:true},",
+      "  category: \"${7:biomarker}\",",
+      "  biochemicalType: \"$8\",",
+      "  synonyms: [$9],",
+      "  domains: [$10]",
+      "}",
+    ],
+    "description": "Clinical description fild",
+  },
+}

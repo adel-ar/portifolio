@@ -1,48 +1,45 @@
 <template>
-    <div v-for="(abilities, idx) in data" :key="idx">
-        <UtilsLineHorizontal :txt="abilities.name"/>
-        <div  class="abilities" >
-            
+    <div
+        v-for="(abilities, category) in data?.[0]"
+        :key="category"
+    >
+        <UtilsLineHorizontal :txt="category" />
+        <div class="abilities">
             <!-- v-if="item.show_on_ability_tree === true" -->
             <CardsCard
-                
-                v-for="(item, indexAbilities) in abilities.abilitity?.filter(i=>i.show_on_ability_tree ) " :key="indexAbilities"
-                :style="{'--bg-img': `url(${processUrlImage(item.image)})` }"
+                v-for="(item, idx) in abilities"
+                :key="idx"
+                :style="{ '--bg-img': `url(${processUrlImage(item.image)})` }"
                 class="card"
-            >   
-                <p class="txt">{{item.name}}</p>
+            >
+                <p class="txt">{{ item.name }}</p>
             </CardsCard>
         </div>
-    
     </div>
-    
 </template>
 <script>
-import processUrlImage from '~/utils/processUrlImage'
+    import processUrlImage from '~/utils/processUrlImage';
 
-export default {
-    methods:{
-        processUrlImage
-    },
-    props:{
-        data:Array
-    }
-    
-}
+    export default {
+        methods: {
+            processUrlImage
+        },
+        props: {
+            data: Array
+        }
+    };
 </script>
 <style scoped lang="scss">
-    .abilities{
+    .abilities {
         display: flex;
         flex-wrap: wrap;
         gap: 1em;
-        
-        .card{
+
+        .card {
             min-width: 300px;
-            .txt{
+            .txt {
                 font-size: smaller;
             }
-            
         }
     }
-    
 </style>

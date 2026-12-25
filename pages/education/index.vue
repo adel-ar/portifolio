@@ -1,9 +1,8 @@
 <template>
-    <UtilsTitlepage name="Education"/>  
+    <UtilsTitlepage name="Education" />
 
-    <Education :data="data"/>
+    <Education :data="data" />
 </template>
 <script setup>
-    const {data , padding, error} = await useFetch('/api/education')
-
+    const { data, padding, error } = await useFetch('/api/education');
 </script>

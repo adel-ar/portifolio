@@ -7,115 +7,134 @@
                 </div>
                 <div class="desc-presetation">
                     <p>
-                        Atuei como programador e coordenador de uma equipe de desenvolvimento, utilizando NodeJs, react, redis, docker, mongo, criação de serviçoes, endpoits para webhooks, templates, sites web resposivos e backend, aplicativos, webpscraping, 
+                        Atuei como programador e coordenador de uma equipe de desenvolvimento, utilizando NodeJs, react,
+                        redis, docker, mongo, criação de serviçoes, endpoits para webhooks, templates, sites web
+                        resposivos e backend, aplicativos, webpscraping,
                     </p>
-
                 </div>
-                <div class="midias">
-
-                </div>
+                <div class="midias"></div>
             </div>
             <div class="swiper-style">
-
-                <Swiper 
-                    
+                <Swiper
                     class="swiper"
                     :slide-per-view="1"
-                    :modules="[SwiperAutoplay, SwiperEffectCreative]"
-                    :effects="'creative'"
+                    :modules="swiperModules"
+                    effects="'creative'"
                     :loop="true"
                     :autoplay="{
-                        delay:10000,
-                        disableOnInteraction:true
+                        delay: 10000,
+                        disableOnInteraction: true
                     }"
                     :creative-effect="{
                         prev: {
-                          shadow: false,
-                          translate: ['-20%', 0, -1]
+                            shadow: false,
+                            translate: ['-20%', 0, -1]
                         },
                         next: {
-                          translate: ['100%', 0, 0]
+                            translate: ['100%', 0, 0]
                         }
                     }"
                 >
-                    
-                    <SwiperSlide v-for="(item, idx) in data" :key="idx" class="blaa">
+                    <SwiperSlide
+                        v-for="(item, idx) in data"
+                        :key="idx"
+                        class="blaa"
+                    >
                         <div class="imags-slides">
-                            <img :src="processUrlImage(item.img)" class="img-slide">
-                            <p>{{item.name}}</p>
+                            <img
+                                :src="processUrlImage(item.img)"
+                                class="img-slide"
+                            />
+                            <p>{{ item.name }}</p>
                         </div>
                     </SwiperSlide>
 
-                    <SwiperControls />
+                    <template #container-end>
+                        <SwiperControls />
+                    </template>
                 </Swiper>
             </div>
-            
-
         </div>
     </div>
 </template>
 <script>
-// import { Swiper, SwiperSlide } from "swiper/vue";
-// import { Autoplay as SwiperAutoplay, EffectCreative as SwiperEffectCreative } from 'swiper';
-// import "swiper/css";
-import processUrlImage from '~/utils/processUrlImage'
-export default {
-    methods:{
-        processUrlImage
-    },
-    props:{
-        data:Array
-    }
-}
+    // import { Swiper, SwiperSlide } from "swiper/vue";
+    // import { Autoplay as SwiperAutoplay, EffectCreative as SwiperEffectCreative } from 'swiper';
+    // import "swiper/css";
+    import processUrlImage from '~/utils/processUrlImage';
+    import { Swiper, SwiperSlide } from 'swiper/vue';
+    import { Autoplay, EffectCreative } from 'swiper/modules';
+
+    import 'swiper/css';
+    import 'swiper/css/effect-creative';
+    export default {
+        components: {
+            Swiper,
+            SwiperSlide
+        },
+
+        props: {
+            data: Array
+        },
+
+        setup() {
+            return {
+                swiperModules: [Autoplay, EffectCreative]
+            };
+        },
+
+        methods: {
+            processUrlImage
+        }
+    };
 </script>
 
 <style lang="scss" scoped>
-    .wrapper{
+    .wrapper {
         height: 80%;
     }
-    
-    .swiper-style{
-        width:50%;
 
-        .swiper{
+    .swiper-style {
+        width: 50%;
+
+        .swiper {
             width: 200px;
-            position:relative;
-            
+            position: relative;
         }
     }
-    .imags-slides{
-        width:70%;
-        height:100%;
-        display:flex;
+    .imags-slides {
+        width: 70%;
+        height: 100%;
+        display: flex;
         justify-content: space-between;
-        align-items:center;
+        align-items: center;
         flex-direction: column;
         margin: 0 auto;
-        gap:1em;
+        gap: 1em;
     }
-    .img-slide{
+    .img-slide {
         width: 80%;
     }
-    .title-presetation{
+    .title-presetation {
         font-size: 3.5em;
         font-weight: 900;
     }
-    .all-presentation{
+    .all-presentation {
         display: flex;
         align-items: center;
-        justify-content:center;
+        justify-content: center;
         height: 150px;
         width: 90%;
     }
-    .desc-presetation{
-        font-size:1.2em;
-        font-weight:200;
+    .desc-presetation {
+        font-size: 1.2em;
+        font-weight: 200;
         text-align: left;
     }
-    .presentation{
+    .presentation {
         width: 100%;
         height: 100%;
-        display:flex;
+        display: flex;
         flex-direction: column;
         justify-content: space-between;
     }

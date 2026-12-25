@@ -1,21 +1,24 @@
 <template>
-    <div class="img-select" >
+    <div class="img-select">
         <div class="border-withi-radius img">
-            <img class="img-skill" :src="img"/>
+            <img
+                class="img-skill"
+                :src="processUrlImage(img)"
+            />
         </div>
-    
+
         <div class="title">
-            <p>{{title}}</p>
+            <p>{{ title }}</p>
         </div>
     </div>
 </template>
 
 <style lang="scss" scoped>
-    .img-skill{
+    .img-skill {
         width: 20px;
-        height:20px;
+        height: 20px;
     }
-    .img-select{
+    .img-select {
         position: relative;
         filter: grayscale(0.65);
         border: solid 1px var(--border-color);
@@ -24,41 +27,45 @@
         align-items: center;
         padding: 5px;
         border-radius: 10px;
-        &:hover{
+        &:hover {
             filter: grayscale(0);
-            border-color:var(--hover-2);
-            background-color:var(--hover-1);
+            border-color: var(--hover-2);
+            background-color: var(--hover-1);
         }
-        &:hover .title{
+        &:hover .title {
             display: flex;
             justify-content: center;
         }
-        .img{
-            width:25px;
+        .img {
+            width: 25px;
             display: flex;
             justify-content: center;
         }
-        
-        .title{
-            padding:5px 15px;
-            display:none;
+
+        .title {
+            padding: 5px 15px;
+            display: none;
             width: 100px;
             border-radius: 30px;
             background-color: var(--hover-1);
             position: absolute;
-            bottom:-26px;
-            left:15px;
-            p{
+            bottom: -26px;
+            left: 15px;
+            p {
                 font-size: 0.8em;
             }
         }
     }
 </style>
 <script>
-export default {
-    props:{
-        img:String,
-        title:String
-    }
-}
+    import processUrlImage from '~/utils/processUrlImage';
+    export default {
+        props: {
+            img: String,
+            title: String
+        },
+        methods: {
+            processUrlImage
+        }
+    };
 </script>
